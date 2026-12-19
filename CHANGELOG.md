@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 preview — 2026-12-19
+
+- Set the two largest heading levels and quotations in local serif faces. Keep body text and code at 16px by default. Set `--axiom-display-font: var(--axiom-ui-font)` in `axiom.user.css` for sans-serif headings and quotations.
+- Give Chinese comments an explicit fallback after the Latin code fonts. Improve string, attribute and added-line contrast. Align language labels with CodeMirror text.
+- Use a 2px yellow indicator in the Windows sidebar, distinct search and selection colours, and an ink cursor in source mode.
+- Keep table labels readable on narrow pages, preserve explicit column widths and protect the table insertion grid. Adjust wide math, footnotes and short code blocks for print.
+- Add *West of the Light* with an original lighthouse illustration and a worked KV cache example. Render both gallery excerpts from the same Markdown and CSS shipped in the archive.
+
+The [verification record](docs/QA.md) separates the Windows sample inspection, browser tests and pending native export checks. [1.0.0](https://github.com/mingbochen/typora-axiom-theme/releases/tag/v1.0.0) remains the stable release.
+
 ## 1.0.0 — 2026-11-22
 
 Axiom's first stable release, and its listing in the official Typora theme gallery.

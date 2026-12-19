@@ -49,6 +49,19 @@ const dom = `<h1>编辑状态也应该保持整洁</h1><p>这是使用本机 Typ
     const sourcePass=sourceValues.editorWidth===1100&&sourceValues.linesWidth<=848&&sourceValues.font==='16px'&&sourceValues.paddingLeft==='60px';
     report.cases.push({name:'Source mode static geometry',...sourceValues,pass:sourcePass});
     if(!sourcePass)report.errors.push('Source editor viewport / gutter geometry changed');
+    const sourceColors = await source.evaluate(() => {
+      const cm = document.querySelector('#typora-source .CodeMirror');
+      cm.classList.replace('cm-s-inner', 'cm-s-typora-default');
+      cm.classList.add('CodeMirror-focused');
+      cm.insertAdjacentHTML('beforeend', '<div class="CodeMirror-cursor"></div><div class="CodeMirror-selected"></div>');
+      const cursor = getComputedStyle(cm.querySelector('.CodeMirror-cursor'));
+      return {caret: cursor.borderLeftColor, width: cursor.borderLeftWidth,
+        selection: getComputedStyle(cm.querySelector('.CodeMirror-selected')).backgroundColor};
+    });
+    const colorsPass = sourceColors.caret === 'rgb(26, 28, 31)' && sourceColors.width === '2px' &&
+      sourceColors.selection === 'rgb(251, 231, 166)';
+    report.cases.push({name: 'Source mode caret and selection', ...sourceColors, pass: colorsPass});
+    if (!colorsPass) report.errors.push('Native source palette conflict');
     await source.screenshot({path:path.join(root,'artifacts/source-cascade.png')});
     await source.close();
 

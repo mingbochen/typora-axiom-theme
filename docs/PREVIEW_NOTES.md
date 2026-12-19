@@ -1,31 +1,17 @@
-# Axiom development preview
+# Axiom 1.1.0 · 灯塔以西
 
-> 历史说明：这些是 0.2.7 预览版的发布说明。1.0.0 稳定版说明见 `docs/RELEASE_NOTES_1.0.0.md`。
+[下载主题 CSS](https://github.com/mingbochen/typora-axiom-theme/releases/download/v1.1.0-preview/axiom.css)　·　[下载完整示例 ZIP](https://github.com/mingbochen/typora-axiom-theme/releases/download/v1.1.0-preview/axiom-v1.1.0.zip)　·　[1.0.0 稳定版](https://github.com/mingbochen/typora-axiom-theme/releases/tag/v1.0.0)
 
-浅色 ChatGPT 风格的 Typora 主题：白色正文、黄色强调色、暖白侧栏，以及按参考 App 核对的系统字体和 Codex 代码配色。
+![灯塔以西，使用随包 CSS 和 Markdown 在浏览器排版](https://raw.githubusercontent.com/mingbochen/typora-axiom-theme/v1.1.0-preview/docs/images/browser-preview.png)
 
-**这是开发预览版。** 浏览器排版、真实 MathJax / Mermaid 引擎集成和代表性 Typora DOM 检查已完成；原生 Typora 编辑交互及原生 HTML / PDF 导出仍待验收。当前预览图是浏览器夹具，不是实机截图。
+这个预览版给一级、二级标题和引文换上了衬线字体。白底、墨色正文、黄色强调色和 16px 的默认正文与代码字号都保留了。灯塔插画仅出现在示例里。
 
-## 下载与安装
+- **技术笔记**　调整中文代码注释的字体回退，加深字符串、属性名和新增行的颜色。表格使用等宽数字，窄屏下为首列留出空间。
+- **编辑**　区分选中文字与当前搜索结果，统一源码光标颜色，修正代码语言标签和 Windows 侧栏的对齐。
+- **打印**　优化短代码的分页、长标识符换行、宽公式缩放和脚注间距。
 
-- `axiom.css`：只需这一个文件即可安装，无需插件或联网字体。
-- `axiom-v*.zip`：主题、示例、安装说明与验证记录。
-- `*.zip.sha256`：对应 ZIP 的完整性校验值。
+打开 Typora 的 **偏好设置 → 外观 → 打开主题文件夹**，放入 `axiom.css`，重启并选择 **Axiom**。已有同名文件时请先备份。ZIP 内有《灯塔以西》和《一条请求的 KV Cache》两篇可编辑样例，解压时请保留图片目录。
 
-打开 Typora 的“偏好设置 → 外观 → 打开主题文件夹”，复制 `axiom.css`，重启后在主题菜单中选择 **Axiom**。
+在 Windows Typora 1.9.5 中检查了灯塔样例的首尾排版与键盘选区。打印测试来自浏览器，原生 HTML/PDF 导出和完整编辑交互仍需复验。详见[验证记录](https://github.com/mingbochen/typora-axiom-theme/blob/v1.1.0-preview/docs/QA.md)。
 
-## 已修复的主要问题
-
-- 对齐参考配置的 `#f6c543` 强调色与 `#1a1c1f` 前景色。
-- 使用核对后的系统字体栈；在开发机器上，英文为 Segoe UI，中文为微软雅黑，英文代码为 Consolas。
-- 修复导出任务列表中复选框与多段落标签分离的问题。
-- 修复文件树大字号拥挤及选中背景越出圆角的问题。
-- 为宽块级公式提供局部滚动与打印适配；长行内公式适配窄屏，并保持普通行内公式的基线。
-- 修复聚焦模式的淡化样式泄漏到打印样式的问题；屏幕上的聚焦效果保持不变。此项通过代表性 DOM 和本机基础 CSS 检查，仍不替代原生导出验收。
-- 修复表格中的长标识符撑出打印纸张的问题；屏幕上的原生横向滚动保持不变。
-- 清除打印样式中遗留的打字机模式顶部留白，保留屏幕上的居中编辑效果。
-- 将 Typora 的 GitHub 风格提示框改为浅色语义卡片（Note / Tip / Important / Warning / Caution），保留 Typora 原生图标、标签与编辑行为；卡片与标签效果已在 Typora 1.9.5 中确认。
-
-部分参考代码配色的对比度低于普通文本 AA 标准，已在仓库验证记录中说明。复杂行内公式在窄屏可能缩小；若要保持字号，可以改用块级公式。
-
-完整范围与限制见仓库的 `docs/QA.md` 和 `CHANGELOG.md`。本预览不取代原生编辑器验收，不标记为稳定版。
+**Preview release.** Copy `axiom.css` into the Typora theme folder and restart. The ZIP includes both Markdown examples and the illustration. The image above is a browser rendering. [1.0.0](https://github.com/mingbochen/typora-axiom-theme/releases/tag/v1.0.0) remains the stable version.

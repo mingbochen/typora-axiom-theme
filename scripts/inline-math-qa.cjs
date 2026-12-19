@@ -29,6 +29,19 @@ const longFormula=String.raw`p_\theta(x_t\mid x_1,\ldots,x_{t-1})=\frac{\exp\big
    await page.screenshot({path:path.join(root,'artifacts',`inline-math-${width}.png`),fullPage:true});
    const expansion=await page.evaluate(()=>{const outer=document.querySelector('#long').parentElement;outer.classList.add('md-expand');const state={preview:getComputedStyle(outer.querySelector('mjx-container')).display,raw:getComputedStyle(outer.querySelector('script')).display};outer.classList.remove('md-expand');return state;});
    const expansionPass=expansion.preview==='none'&&expansion.raw==='inline';report.cases.push({name:'Native inline preview expansion CSS',width,...expansion,pass:expansionPass});if(!expansionPass)report.errors.push(`Inline preview expansion at ${width}px`);
+   // Exported HTML places mjx-container directly in a paragraph, without the editor wrappers.
+   const exported = await page.evaluate(() => {
+     document.body.classList.add('typora-export');
+     const outer = document.querySelector('#long').parentElement;
+     const math = outer.querySelector('mjx-container');
+     outer.replaceWith(math);
+     const svg = math.querySelector('svg').getBoundingClientRect();
+     const p = math.parentElement.getBoundingClientRect();
+     return {width: svg.width, available: p.width, left: svg.left - p.left, right: p.right - svg.right};
+   });
+   const fits = exported.width > 0 && exported.left >= -1 && exported.right >= -1;
+   report.cases.push({name: 'Inline math in exported markup', viewport: width, ...exported, pass: fits});
+   if (!fits) report.errors.push(`Exported inline math at ${width}px`);
    if(width===1100)await page.pdf({path:path.join(root,'tmp/pdfs/inline-math.pdf'),format:'A4',margin:{top:'18mm',right:'16mm',bottom:'18mm',left:'16mm'}});
    await page.close();
   }

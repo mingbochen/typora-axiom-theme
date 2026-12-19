@@ -1,6 +1,6 @@
 # Release preparation
 
-## Proposed repository
+## Project
 
 Selected by the owner: https://github.com/mingbochen/typora-axiom-theme (public), project name **Axiom**. The repository is published, the theme is listed in the official Typora theme gallery, and the 1.0.0 stable release is current.
 
@@ -8,11 +8,10 @@ Resolve the intended owner and usable write authorization before publication. Do
 
 ## Preview release
 
-- Preview tag: `v0.2.7-preview`.
-- Suggested title: `Axiom 0.2.7 — development preview`.
-- Attach `axiom-v0.2.7.zip` and its `.sha256` file.
-- State that sample images are browser fixtures; native checks are recorded separately in `docs/QA.md`.
-- README should show a real Typora screenshot once available; replace the clearly labeled browser preview at that point.
+- The current development preview is [1.1.0](https://github.com/mingbochen/typora-axiom-theme/releases/tag/v1.1.0-preview).
+- Ship `axiom.css`, `axiom-v1.1.0.zip` and its `.sha256` file.
+- Check both browser-rendered excerpts against the files in `docs/images`. Keep the scope of native checks in [QA.md](QA.md).
+- Keep the [preview notes](PREVIEW_NOTES.md) and gallery links tied to the preview tag.
 
 The validation workflow publishes a **new prerelease only** after all required checks succeed, and only when a main-branch push commit explicitly contains `[preview release]`. Routine pushes and pull requests cannot enter that job. Publication uses the repository's ephemeral Actions token, scoped to the publishing job; no local user token is required.
 
@@ -33,12 +32,12 @@ The job verifies the ZIP checksum and contained CSS, targets the exact validated
 Axiom is listed in the official Typora theme gallery: https://theme.typora.io/theme/Axiom/
 
 - Listing PR: https://github.com/typora/theme.typora.io/pull/604 — merged 2026-11-20 by abnerlee (merge commit `e06b079`).
-- 1.0.0 status update PR: https://github.com/typora/theme.typora.io/pull/616 — opened 2026-11-22; maintainer merge pending.
+- [Gallery update #616](https://github.com/typora/theme.typora.io/pull/616) tracks the release status, thumbnail and examples. The gallery maintainer controls the merge and site refresh.
 - Source entry: `_posts/theme/2026-11-04-Axiom.md` and `media/thumbnails/axiom.png` in `typora/theme.typora.io`.
 - The Download button in the listing points to this repository's Releases page, so new releases are reachable without changing the entry.
-- Changing the status text, screenshots, thumbnail or description requires another PR and a maintainer merge.
+- The cover artwork is `docs/images/axiom.png`. Check the gallery crop at 250 × 200 before updating the thumbnail in the gallery fork.
 
-## Before stable release
+## Stable release 1.0.0 history
 
 - [x] Complete the main native QA and document the remaining edge checks in `docs/QA.md` (main surfaces verified 2026-11-04).
 - [x] Check CSS, README, changelog and release tag versions match.

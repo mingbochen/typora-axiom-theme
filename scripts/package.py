@@ -9,12 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version']
 FILES = [
     'axiom.css', 'README.md', 'LICENSE', 'CHANGELOG.md',
-    'examples/showcase.md', 'examples/stress-test.md',
+    'examples/showcase.md', 'examples/stress-test.md', 'examples/west-of-the-light.md',
+    'examples/assets/west-of-the-light.svg',
     'examples/customization.user.css', 'examples/assets/request-flow.svg',
     'scripts/install.ps1', 'docs/DESIGN.md', 'docs/QA.md', 'docs/RELEASE.md',
-    'docs/RELEASE_NOTES_1.0.0.md',
+    'docs/RELEASE_NOTES_1.0.0.md', 'docs/PREVIEW_NOTES.md',
     'reference/chatgpt-light.json',
-    'docs/images/browser-preview.png',
+    'docs/images/browser-preview.png', 'docs/images/technical-preview.png', 'docs/images/axiom.png',
 ]
 
 def main():

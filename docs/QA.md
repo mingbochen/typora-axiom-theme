@@ -1,5 +1,37 @@
 # Verification record
 
+## 1.1.0 preview · 2026-12-19
+
+### Native sample inspection
+
+Opened the bundled `examples/west-of-the-light.md` in Typora 1.9.5 on Windows with Axiom installed. Checked the first screen and document end in a 904 × 926 window. The Chinese title, italic subtitle, local SVG, paragraph spacing and yellow rule rendered together. The second section showed an aligned numeric table and highlighted Python with its language label aligned to the text. Keyboard navigation, a visible yellow selection, return to the start and close were verified. The sample file was unchanged. The last CSS adjustment after this inspection only affects print.
+
+The 1.1 preview still needs a complete native editing and export pass. Recheck IME composition, live CodeMirror behaviour and line numbers, table resizing, task toggling, the file tree, zoom, modes and native HTML/PDF output before a stable release. macOS and Linux remain unverified. Earlier native results below apply to the older CSS.
+
+### Reproducible checks
+
+| Command | Coverage on the preview |
+| --- | --- |
+| `npm run capture` | Ten desktop, narrow and high-density cases across the three samples, plus one font-size check. No document overflow or external requests. Both gallery images are rendered from Markdown and checked separately. |
+| `npm run check:fonts` | Local Chrome resolved Chinese body and code comments to Microsoft YaHei, English body to Segoe UI, English code to Consolas and the large headings to Source Han Serif SC and Source Serif 4. |
+| `npm run check:native-css` | Eight browser cases with installed styles, including source-mode cursor, selection, sidebar, dialog and file-tree scaling. |
+| `npm run check:editor` | Installed Windows sidebar markup and styles with sample content. Four layouts at 620–1330px with 16–24px roots. Checked browser editing, selection, undo, checkbox alignment, outline hover, tab clearance, language label, insert grid and an explicit 46px table column. |
+| `npm run check:engines` | Installed MathJax and Mermaid in Chromium at 1100, 640 and 390px. Five expressions and one flowchart per viewport, plus print sizing. |
+| `npm run check:inline-math` | Nine cases covering baselines, expanded editing CSS and direct inline SVG in exported markup. |
+| `npm run check:export` | Six representative task-list cases in each of the portable and installed-styles configurations. |
+| `npm run check:focus-print` | Four focus and typewriter screen/print cases with installed styles. |
+| `npm run check:print` | Three A4 browser PDFs and a pagination fixture. The five-line Python sample stayed on one page. PDF text extraction recovered the numbered 7, 84 and 60 line blocks in order with no omissions or duplicates. |
+
+All 22 audited text/background pairs exceeded 4.5:1. The string, attribute and added-line colours measured 5.05, 5.00 and 5.39 respectively against the code surface. These measurements cover the named pairs, not every possible state or custom override.
+
+Separately, replayed two earlier Typora HTML exports locally with the new CSS, preserving their markup and stylesheet order. Twelve screen/print combinations included 320px, 390px at enlarged font sizes and 672px print media. Wide formulas and tables could scroll locally without widening the page. Both replay PDFs were four pages. The exported samples and installed application resources stay outside the repository and release package.
+
+The browser checks use Chromium, not a running Typora editor. Set `CHROME_PATH` to use a local Chrome executable. Set `TYPORA_RESOURCES` to an installed Typora resources folder for the local stylesheet and engine checks. Gallery images are browser renders. No personal desktop captures are published.
+
+## Earlier verification history
+
+The following sections record the specific versions and dates indicated.
+
 ## 0.2.7 alert surface — completed 2026-11-03
 
 - Native evidence: installed Typora 1.9.5 `base.css` styles `.md-alert` plus per-type border/text colours, and `frame.js` renders `<div class="md-alert md-alert-*">` around a native icon-and-label span (edit mode nests `.md-alert-text-container[data-text]` and supplies the label through `::after`; export mode writes the label text inline). The theme styles only the surface and keeps that markup, icon and editing behaviour.

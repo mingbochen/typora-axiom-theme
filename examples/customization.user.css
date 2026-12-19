@@ -5,10 +5,13 @@
     --axiom-content-width: 53rem;
     --axiom-body-leading: 1.75;
     --axiom-code-leading: 1.5;
-    --axiom-radius: 0.75rem;
+    --axiom-radius: 0.375rem;
 
     /* Optional examples:
     --axiom-ui-font: "Segoe UI", "Microsoft YaHei", sans-serif;
+    --axiom-display-font: var(--axiom-ui-font);
+    --axiom-display-weight: 600;
+    --axiom-quote-font: var(--axiom-ui-font);
     --axiom-code-font: "Cascadia Code", Consolas, monospace;
     --axiom-link: #2563a6;
     --axiom-alert-note: #3f6ea3;

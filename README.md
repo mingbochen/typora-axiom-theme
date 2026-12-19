@@ -1,143 +1,67 @@
 # Axiom
 
-把熟悉的对话阅读体验，带进 Typora。
+一款适合写中文长文和技术笔记的 Typora 浅色主题。白纸、墨色字，一点日光黄。
 
-一款依据浅色 ChatGPT 外观配置设计的独立主题：白色正文、黄色强调色、暖白侧栏、柔和的代码块和清晰的中文排版。安装只需要一个 CSS 文件，离线使用，无需字体下载或插件。
+[下载 1.1 预览版](https://github.com/mingbochen/typora-axiom-theme/releases/tag/v1.1.0-preview)　·　[1.0 稳定版](https://github.com/mingbochen/typora-axiom-theme/releases/tag/v1.0.0)　·　[Typora 主题展廊](https://theme.typora.io/theme/Axiom/)
 
-**已被 Typora 官方主题库收录：** [theme.typora.io/theme/Axiom](https://theme.typora.io/theme/Axiom/)（2026-11-20 合并）。
+![灯塔以西。宋体标题、海岸版画、中文正文和细黄线引用](docs/images/browser-preview.png)
 
-> 当前版本：**1.0.0 正式版**。主要原生交互、HTML/PDF 导出和官方主题库收录均已完成；代码块行号、表格列拖拽、文件树等原生控件细节未纳入本次验收，详见 [docs/QA.md](docs/QA.md)。样例图仍为浏览器夹具，不是 Typora 实机截图。
+*《灯塔以西》* 是一篇[可编辑的短文](examples/west-of-the-light.md)。海边的插画来自文中的本地图片，平时打开自己的笔记，页面仍是白色的。
 
-![浏览器排版预览，非 Typora 实机截图](docs/images/browser-preview.png)
+## 写作与阅读
 
-## English overview
+一级、二级标题和引文使用本机衬线字体，正文保留系统无衬线字体。默认 16px 字号、28px 行高，宽屏下每行约 50 个汉字。打开侧栏后，页边距随可用空间收窄。
 
-Axiom is listed in the [official Typora theme gallery](https://theme.typora.io/theme/Axiom/). It is a quiet light theme inspired by the ChatGPT / Codex reading experience: a white page, a warm sidebar, a single yellow accent, muted syntax colours and soft GitHub-style callouts. One CSS file, no web fonts, scripts or remote assets.
+代码块也从 16px 起排。数字在表格里等宽对齐，长公式可以在自己的区域内横向滚动。侧栏的黄线标出当前标签，选区和搜索结果各有不同的底色。
 
-- 16px body text, an 800px reading measure and Chinese-first system font stacks (Segoe UI / Microsoft YaHei / Consolas on Windows).
-- Styled code fences, tables, task lists, TOC, footnotes, math and Mermaid previews.
-- Note / Tip / Important / Warning / Caution callouts as pale semantic cards, with Typora's native icons and labels.
-- Sidebar, outline, dialogs, source mode and print / PDF styles included.
-- Requires Typora 1.8+; tested on Windows Typora 1.9.5. macOS and Linux are not yet verified. MIT licensed.
+![一条请求的 KV Cache。中英文标题、Python 代码、右对齐数值表格和提示框](docs/images/technical-preview.png)
 
-Install: download `axiom.css` from the [releases](https://github.com/mingbochen/typora-axiom-theme/releases), open **Preferences → Appearance → Open Theme Folder**, copy the file there, restart Typora, then choose **Axiom** from the Themes menu.
-
-## 设计
-
-- **安静的阅读区域。** 正文与代码默认 16px，正文最大可用宽度约 800px；标题、段落与列表保持清晰节奏。
-- **适合技术笔记。** 覆盖中英文混排、代码、表格、引用、任务列表、目录、脚注和元数据。
-- **克制的提示框。** 为 Typora 1.8+ 的 Note / Tip / Important / Warning / Caution 提供浅色语义卡片，保留原生图标与标签行为。
-- **柔和的代码样式。** 等宽字体、语言标签、低饱和语法配色，不添加装饰性窗口按钮。
-- **统一的应用界面。** 为侧栏、文件树、大纲、搜索与弹窗提供对应样式。
-- **可调整。** 字体、颜色、列宽、行高都通过 CSS 变量管理，尊重 Typora 的字号偏好设置。
-- **单文件、离线。** 没有远程字体、脚本、追踪或资源依赖。
+[技术笔记](examples/showcase.md) 还包括公式、Mermaid 图和嵌套任务列表。两张图都由浏览器使用 **1.1 预览版** CSS 和随包 Markdown 排版生成。代码着色由示例工具模拟，Typora 编辑器的实际效果受本机字体和偏好设置影响。
 
 ## 安装
 
-1. 从 [Typora 官方主题库](https://theme.typora.io/theme/Axiom/) 或 [发行页](https://github.com/mingbochen/typora-axiom-theme/releases) 下载 CSS 或 ZIP；也可下载源码中的 [axiom.css](axiom.css)（文件页选择下载原始文件）。
-2. 在 Typora 中打开 **偏好设置 → 外观 → 打开主题文件夹**。
-3. 将 `axiom.css` 复制进去。
-4. 重启 Typora，在 **主题** 菜单中选择 **Axiom**。菜单大小写由 Typora 生成，可能因版本不同而略有差异。
-5. 打开 `examples/showcase.md` 查看完整示例。
+1. 从[发行页](https://github.com/mingbochen/typora-axiom-theme/releases)下载 `axiom.css`。想看完整样例可下载 ZIP，解压时保留 `examples/assets` 目录。
+2. 在 Typora 选择 **偏好设置 → 外观 → 打开主题文件夹**，复制 `axiom.css` 到该目录。
+3. 重启 Typora，在 **主题** 菜单选择 **Axiom**。
 
-Windows 常见主题目录是 `%APPDATA%\Typora\themes`。以软件中“打开主题文件夹”实际打开的位置为准。
+Windows 也可以在解压后的 `axiom` 目录运行 `pwsh -File scripts/install.ps1`。脚本会在覆盖同名主题前创建带时间戳的备份。需要回退时，换回备份或 [1.0.0 的 CSS](https://github.com/mingbochen/typora-axiom-theme/releases/download/v1.0.0/axiom.css)。
 
-可选的 Windows 安装脚本：
+## 字体与自定义
 
-```powershell
-pwsh -File scripts/install.ps1
-```
+样张里的中文标题用了思源宋体，英文标题用了 Source Serif 4。主题依次选用本机已有的字体，离线可用，无需下载字体或安装插件。字号可直接在 Typora 里调节。
 
-脚本只复制本项目的主题文件；覆盖已有同名文件前会创建时间戳备份，不会自动切换当前主题。
-
-卸载时，在主题文件夹中删除 `axiom.css` 并切换其他主题即可。自行创建的 `axiom.user.css` 需单独保留或移除。
-
-## 字体与字号
-
-默认字体声明已按参考 App 的本机资源核对。界面与正文：`-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`；代码：`ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace`。
-
-在本机 Windows Chrome 的字形探测中，同样的声明实际使用 **Segoe UI（英文）、Microsoft YaHei／微软雅黑（中文）、Consolas（英文代码）**。这属于本机浏览器探测证据，不是对其他设备字体的保证。
-
-没有安装某个字体时会自动回退，因此不同设备的字形和换行会略有不同。主题不捆绑或下载商业字体。
-
-默认根字号 16px，其余字号使用相对单位。你可以在 Typora 的偏好设置里调整字号。
-
-## 自定义
-
-在主题文件夹中新增 `axiom.user.css`，例如：
+喜欢全篇用系统无衬线字体，可以在主题文件夹创建或编辑 `axiom.user.css`，写入下面的规则。以后更新主题时保留这个文件即可。
 
 ```css
 :root {
-    /* 总列宽含左右各 1.5rem 内边距；53rem 对应约 800px 正文宽度。 */
-    --axiom-content-width: 53rem;
-    --axiom-body-leading: 1.75;
-    --axiom-code-leading: 1.5;
-    --axiom-radius: 0.75rem;
+    --axiom-display-font: var(--axiom-ui-font);
 }
 ```
 
-可使用 `--axiom-ui-font`、`--axiom-code-font` 调整字体，使用 `--axiom-bg`、`--axiom-text`、`--axiom-subtle`、`--axiom-code-bg`、`--axiom-border` 和 `--axiom-link` 调整颜色。提示框的标签色与底色分别由 `--axiom-alert-note` / `--axiom-alert-note-bg`（tip、important、warning、caution 同理）控制。修改后重新加载主题或重启 Typora。
+更多选项见[自定义示例](examples/customization.user.css)，包括引文字体、代码字体、列宽、行距和颜色。
 
-`examples/customization.user.css` 提供可复制的完整示例。
+## English
 
-## 兼容性与验证范围
+Axiom is a light, offline Typora theme for Chinese and English writing. The 1.1 preview pairs serif headings with system body text, a warm sidebar and a yellow accent. Both images above are browser renderings of the included Markdown examples. The lighthouse is part of the sample document.
 
-目标首先是 Windows Typora 1.9.5。macOS、Linux 和其他 Typora 版本尚未实机验证。
+Download `axiom.css` from [Releases](https://github.com/mingbochen/typora-axiom-theme/releases). In Typora, choose **Preferences → Appearance → Open Theme Folder**, copy the CSS there, restart and select **Axiom**. The [stable release](https://github.com/mingbochen/typora-axiom-theme/releases/tag/v1.0.0) retains the original sans-serif headings.
 
-| 项目 | 状态 |
-| :--- | :--- |
-| 浏览器夹具：390 / 640 / 1024 / 1440px 布局 | 已检查，无页面级横向溢出 |
-| 浏览器夹具：字体缩放到 20px | 正文与代码均随根字号变化 |
-| 正文、次级文字、链接、选中文字和黄色按钮文字 | 已计算，检查项达到 4.5:1 |
-| 提示框标签色与浅色底 | 已计算 5 组配色，均达到 4.5:1；长标识符与窄窗口无溢出 |
-| 参考 App 的 Codex 代码配色 | 已核对主要 token；字符串与属性色保留参考值，部分配对低于 4.5:1，报告明确记录 |
-| 主题网络依赖 | 无；浏览器夹具未发起网络请求 |
-| Typora 基础 CSS + 代表性编辑器 DOM | 已检查代码行、任务复选框、源码区域及界面状态 |
-| 本机 MathJax / Mermaid 引擎的浏览器集成 | 已检查 3 种宽度，无公式解析错误及页面溢出 |
-| 浏览器 A4 打印样张 | 已检查换行、表格和分页；与原生导出分开记录 |
-| 代表性导出任务列表 | 已检查紧凑、段落、多行和嵌套形态，以及大字号下的首行对齐；与原生导出分开记录 |
-| 真实 Typora：输入、代码焦点、任务切换、表格编辑 | 已在 1.9.5 中检查（2026-11-04） |
-| 真实 Typora：应用缩放 | 120% / 144% / 172% 已检查（2026-11-04） |
-| 真实 Typora：提示框卡片、标签与编辑态 | 已确认（2026-11-03 / 2026-11-04） |
-| 真实 Typora：公式、Mermaid、源码与专注模式 | 已检查（2026-11-04） |
-| 原生 HTML / PDF 导出 | 已检查：QA 文档 + showcase 全文（各 4 页 A4，2026-11-04） |
-| Typora 官方主题库 | 已收录：[theme.typora.io/theme/Axiom](https://theme.typora.io/theme/Axiom/)（2026-11-20 合并） |
+## 验证与开发
 
-宽代码行保留代码块内的横向滚动；宽表格依靠 Typora 的表格容器滚动。打印样式会对长代码启用换行。复杂宽表格的打印仍需要单独检查。
+已在 Windows 版 Typora 1.9.5 查看《灯塔以西》，检查了标题、插画、正文、引用、表格、代码块和键盘选区。1.1 的原生编辑与导出回归尚未全部完成。macOS 和 Linux 尚未实机验证。五种提示框需要支持该语法的 Typora 版本。
 
-常规浏览器夹具中的公式保留原始标记，Mermaid 用本项目绘制的 SVG 占位，代码高亮与侧栏是模拟结构。提示框按 Typora 导出的 DOM 构造，标签图标使用 Typora 渲染的 Octicon 路径（仅存在于开发夹具，主题不捆绑图标）。另有可选集成检查，读取本机 Typora 的基础 CSS、MathJax 和 Mermaid 引擎；这些本机资源只保存在忽略的开发目录中，不进入安装包或仓库。2026-11-04 的原生检查已覆盖输入、代码焦点、语言下拉、任务切换、表格编辑、提示框编辑态、公式、Mermaid、图片、三种模式、搜索、大纲、120% / 144% / 172% 缩放，以及 QA 文档与 showcase 全文的 HTML/PDF 导出；代码失焦、行号、表格拖拽和文件树交互仍待验证。
-
-## 开发
-
-Node.js 20+、Python 3.10+。
-
-以下命令在克隆的仓库源码目录运行；安装 ZIP 是主题与使用文档包，不包含完整开发工具。
+开发工具仅用于源码仓库。使用 Node.js 20+ 和 Python 3.10+，运行以下命令生成浏览器样张与安装包。
 
 ```sh
-npm install
+npm ci --ignore-scripts
 npx playwright install chromium
-npm run preview
-npm run capture
 npm run check
+npm run capture
+npm run check:print
 npm run check:export
 npm run build
 ```
 
-有本机 Typora 安装时，可设置 `TYPORA_RESOURCES` 指向其 `resources` 目录，再运行 `npm run check:native-css` 和 `npm run check:engines`。`npm run check:print` 生成浏览器 A4 打印样张。
+[视觉规格](docs/DESIGN.md)　·　[验证记录](docs/QA.md)　·　[发布说明](docs/PREVIEW_NOTES.md)　·　[改动历史](CHANGELOG.md)
 
-- `preview` 生成 `artifacts/preview/` 下的本地 HTML 排版夹具。
-- `capture` 生成不同宽度的样张、字体与对比度检查报告。
-- `check` 检查离线依赖、变量引用、版本和发布文件。
-- `build` 生成 `dist/` 下的安装 ZIP 和 SHA-256 校验文件。
-
-使用本机 Chrome 时可设置 `CHROME_PATH`；使用已安装的共享依赖时可设置 Node.js 的 `NODE_PATH`。所有这些都是开发工具依赖，安装主题本身无需 Node.js 或 Python。
-
-参见 [原始参考配置](reference/chatgpt-light.json)、[视觉规格](docs/DESIGN.md)、[验证记录](docs/QA.md) 和 [发布清单](docs/RELEASE.md)。半透明侧栏通过 CSS 背景与模糊实现；不修改操作系统窗口合成，无法保证与 App 的原生材质完全相同。
-
-## 参考与许可
-
-主题 CSS 与示例图为本项目原创，采用 [MIT License](LICENSE)。设计参考 ChatGPT / Codex 浅色界面的阅读体验，本项目与 OpenAI、Typora 没有官方关联。
-
-项目仓库：[mingbochen/typora-axiom-theme](https://github.com/mingbochen/typora-axiom-theme)。
-
-开发机制参考 [Typora 主题文档](https://theme.typora.io/doc/Write-Custom-Theme/) 与 [官方主题调试工具](https://github.com/typora/typora-theme-toolkit)；仓库呈现方式参考 [DrakeTyporaTheme](https://github.com/liangjingkanji/DrakeTyporaTheme)，未复制其主题 CSS 或字体资源。
+Axiom 由社区独立开发，设计参考 [ChatGPT / Codex 浅色配置](reference/chatgpt-light.json)，与 OpenAI 和 Typora 无官方关联。主题和原创插画采用 [MIT 许可](LICENSE)。

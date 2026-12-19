@@ -6,7 +6,6 @@ const markedModule = require('marked');
 const marked = markedModule.marked || markedModule;
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'artifacts', 'preview');
-fs.mkdirSync(out, { recursive: true });
 const escape = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* Alert label icons mirror the Octicon glyphs Typora 1.8+ renders (MIT, Copyright GitHub, Inc.).
@@ -39,7 +38,7 @@ function highlight(code) {
     if (/^(#|\/\/)/.test(part)) return `<span class="cm-comment">${safe}</span>`;
     if (/^\d/.test(part)) return `<span class="cm-number">${safe}</span>`;
     if (/^(from|import|class|def|return|const|let|function|true|false|None|int|for|in|if)$/.test(part)) return `<span class="cm-keyword">${safe}</span>`;
-    return safe;
+    return safe.replace(/\b(print|len|range)(?=\()/g, '<span class="cm-builtin">$1</span>');
   }).join('');
 }
 
@@ -60,10 +59,12 @@ function render(md) {
   return html;
 }
 
-const fixtureCSS = `
+const documentCSS = `
 *{box-sizing:border-box} body{margin:0} #write{position:relative} p,h1,h2,h3,h4,h5,h6{position:relative}
-pre{position:relative;white-space:pre-wrap} pre.mock-cm{white-space:pre;overflow-x:auto} img{max-width:100%} figure{margin:0;overflow-x:auto}table{border-collapse:collapse}thead{text-align:left}
+pre{position:relative;white-space:pre-wrap} pre.mock-cm{white-space:pre;overflow-x:auto} img{max-width:100%;vertical-align:middle} figure{margin:0;overflow-x:auto}table{border-collapse:collapse}thead{text-align:left}
 .task-list-item{position:relative}.task-list-item>input{position:absolute;left:-1.5rem;top:.05rem}.task-list-item>p{margin:0}
+`;
+const fixtureCSS = `${documentCSS}
 .preview-frame{min-height:100vh}.preview-titlebar{position:sticky;top:0;height:44px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--axiom-border);background:white;color:var(--axiom-secondary);font-size:12px;z-index:10}
 .preview-titlebar span:last-child{margin-left:auto}.preview-layout{display:flex}.preview-sidebar{width:232px;flex-shrink:0;padding:24px 12px;background:var(--axiom-sidebar);border-right:1px solid var(--axiom-border);font-size:14px;min-height:calc(100vh - 44px)}
 .preview-sidebar .brand{font-size:15px;font-weight:600;color:var(--axiom-heading);padding:0 12px 24px}.preview-sidebar .label{font-size:11px;letter-spacing:.08em;color:var(--axiom-muted);padding:12px;text-transform:uppercase}.preview-sidebar .item{padding:8px 12px;border-radius:6px;color:var(--axiom-secondary);margin-bottom:3px}.preview-sidebar .item.active{background:var(--axiom-active);color:var(--axiom-heading)}
@@ -71,10 +72,18 @@ pre{position:relative;white-space:pre-wrap} pre.mock-cm{white-space:pre;overflow
 @media(max-width:800px){.preview-sidebar{display:none}}@media print{.preview-titlebar,.preview-sidebar,.preview-notice{display:none}.preview-layout{display:block}}
 `;
 
-for (const name of ['showcase', 'stress-test']) {
-  const content = render(fs.readFileSync(path.join(root, 'examples', `${name}.md`), 'utf8'));
-  const themeCSS = fs.readFileSync(path.join(root, 'axiom.css'), 'utf8');
-  const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom · ${name} · Browser fixture</title><style id="theme-css">${themeCSS}</style><style>${fixtureCSS}</style></head><body><div class="preview-frame"><div class="preview-titlebar"><span>Axiom</span><span>${name}.md · Browser fixture</span></div><div class="preview-layout"><aside class="preview-sidebar"><div class="brand">笔记与思考</div><div class="label">文档</div><div class="item ${name === 'showcase' ? 'active' : ''}">主题演示</div><div class="item ${name === 'stress-test' ? 'active' : ''}">排版压力测试</div><div class="label">大纲</div><div class="item">从一个请求开始</div><div class="item">用合适的结构表达信息</div><div class="item">公式与图示</div></aside><main class="preview-main"><article id="write">${content}</article><div class="preview-notice">浏览器排版样张 · 侧栏和代码编辑器为开发夹具；公式与 Mermaid 的真实效果需在 Typora 中验证。</div></main></div></div></body></html>`;
-  fs.writeFileSync(path.join(out, `${name}.html`), html);
+function writePreviews() {
+  fs.mkdirSync(out, { recursive: true });
+  for (const name of ['showcase', 'stress-test', 'west-of-the-light']) {
+    const content = render(fs.readFileSync(path.join(root, 'examples', `${name}.md`), 'utf8'));
+    const outline = [...content.matchAll(/<h2>(.*?)<\/h2>/g)]
+      .map(m => `<div class="item">${m[1]}</div>`).join('');
+    const themeCSS = fs.readFileSync(path.join(root, 'axiom.css'), 'utf8');
+    const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom · ${name} · Browser fixture</title><style id="theme-css">${themeCSS}</style><style>${fixtureCSS}</style></head><body><div class="preview-frame"><div class="preview-titlebar"><span>Axiom</span><span>${name}.md · Browser fixture</span></div><div class="preview-layout"><aside class="preview-sidebar"><div class="brand">笔记与思考</div><div class="label">文档</div><div class="item ${name === 'showcase' ? 'active' : ''}">KV Cache</div><div class="item ${name === 'stress-test' ? 'active' : ''}">排版压力测试</div><div class="label">大纲</div>${outline}</aside><main class="preview-main"><article id="write">${content}</article><div class="preview-notice">浏览器排版样张 · 侧栏和代码编辑器为开发夹具；公式与 Mermaid 的真实效果需在 Typora 中验证。</div></main></div></div></body></html>`;
+    fs.writeFileSync(path.join(out, `${name}.html`), html);
+  }
+  console.log(`Browser fixtures: ${out}`);
 }
-console.log(`Browser fixtures: ${out}`);
+
+if (require.main === module) writePreviews();
+module.exports = { render, documentCSS, writePreviews };

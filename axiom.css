@@ -1,5 +1,5 @@
 /*
- * Axiom · v1.0.0
+ * Axiom · v1.1.0
  * An independent Typora theme, inspired by the calm ChatGPT / Codex UI.
  * Original theme CSS · MIT License · see LICENSE.
  * No web fonts, JavaScript, remote assets, or plugin required.
@@ -16,20 +16,22 @@
     --axiom-subtle: #f9f9f9;
     --axiom-sidebar: #fdfaf7;
     --axiom-sidebar-glass: rgb(249 242 232 / 36%);
-    --axiom-code-bg: #f4f4f4;
+    --axiom-code-bg: #f8f8f6;
     --axiom-hover: #f5f3f0;
     --axiom-active: #f0efec;
-    --axiom-border: #ededee;
-    --axiom-border-strong: #d4d4d8;
+    --axiom-border: #e9e8e4;
+    --axiom-border-strong: #cecdc7;
     --axiom-link: #95611f;
     --axiom-accent: #f6c543;
     --axiom-accent-text: #95611f;
     --axiom-on-accent: #1a1c1f;
     --axiom-accent-hover: #edbd36;
     --axiom-accent-soft: #fdf6dc;
-    --axiom-selection: #fdf6dc;
+    --axiom-selection: #fbe7a6;
+    --axiom-search-current: #ffd782;
     --axiom-focus: #f6c543;
     --axiom-diff-added: #00a240;
+    --axiom-diff-added-text: #08763b;
     --axiom-diff-removed: #ba2623;
     --axiom-skill: #924ff7;
     --axiom-alert-note: #3f6ea3;
@@ -43,18 +45,22 @@
     --axiom-alert-caution: #a63a40;
     --axiom-alert-caution-bg: #fdf3f3;
     --axiom-ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --axiom-code-font: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --axiom-display-font: "Source Serif 4", Georgia, "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STZhongsong", "SimSun", serif;
+    --axiom-display-weight: 600;
+    --axiom-quote-font: var(--axiom-display-font);
+    --axiom-code-font: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", monospace;
     --axiom-syntax-comment: #687078;
     --axiom-syntax-keyword: #ab4f7a;
     --axiom-syntax-number: #ac4f23;
-    --axiom-syntax-string: #3a843f;
+    --axiom-syntax-string: #36783d;
     --axiom-syntax-variable: #643cae;
     --axiom-syntax-name: #1f4e94;
-    --axiom-syntax-attribute: #b8802b;
+    --axiom-syntax-attribute: #90621b;
     --axiom-content-width: 53rem;
     --axiom-body-leading: 1.75;
     --axiom-code-leading: 1.5;
-    --axiom-radius: 0.75rem;
+    --axiom-radius: 0.375rem;
+    --axiom-code-inset: 1.25rem;
     --axiom-shadow: 0 8px 32px rgb(0 0 0 / 8%);
 
     /* Typora's native theme variables. */
@@ -76,7 +82,7 @@
     --item-hover-text-color: var(--axiom-heading);
     --select-text-bg-color: var(--axiom-selection);
     --select-text-font-color: var(--axiom-heading);
-    --search-select-bg-color: var(--axiom-accent-soft);
+    --search-select-bg-color: var(--axiom-search-current);
     --search-select-text-color: #352b11;
     --rawblock-edit-panel-bd: var(--axiom-code-bg);
     --monospace: var(--axiom-code-font);
@@ -107,7 +113,8 @@ body {
 #write {
     max-width: var(--axiom-content-width);
     margin: 0 auto;
-    padding: 2.75rem 1.5rem 8rem;
+    padding: 3.75rem 1.5rem 8rem;
+    padding-inline: clamp(1rem, 4.5%, 1.5rem);
     font-size: 1rem;
     line-height: var(--axiom-body-leading);
     overflow-wrap: break-word;
@@ -115,7 +122,7 @@ body {
 }
 
 #write > :first-child { margin-top: 0; }
-#write p { margin: 0 0 1.15em; }
+#write p { margin: 0 0 1em; }
 #write strong { color: var(--axiom-heading); font-weight: 600; }
 #write em { font-style: italic; }
 #write del { color: var(--axiom-muted); }
@@ -128,18 +135,34 @@ body {
     line-height: 1.45;
     border: 0;
     padding: 0;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
     scroll-margin-top: 2rem;
 }
 
-#write h1 { font-size: 2rem; margin: 2rem 0 1.25rem; line-height: 1.3; }
-#write h2 { font-size: 1.5rem; margin: 2rem 0 0.85rem; }
-#write h3 { font-size: 1.25rem; margin: 1.6rem 0 0.65rem; }
+#write h1, #write h2 {
+    font-family: var(--axiom-display-font);
+    font-weight: var(--axiom-display-weight);
+    font-kerning: normal;
+    text-wrap: balance;
+}
+#write :is(h1, h2, h3, h4, h5, h6) .md-header-span { font-weight: inherit; }
+#write h1 { font-size: clamp(2rem, 1.55rem + 1.2vw, 2.375rem); margin: 3rem 0 1rem; line-height: 1.32; letter-spacing: -0.012em; }
+#write h2 { font-size: 1.625rem; margin: 2.5rem 0 0.85rem; line-height: 1.4; }
+#write h3 { font-size: 1.1875rem; margin: 1.8rem 0 0.625rem; }
 #write h4 { font-size: 1.125rem; margin: 1.35rem 0 0.55rem; }
 #write h5 { font-size: 1rem; margin: 1.25rem 0 0.5rem; }
 #write h6 { font-size: 1rem; margin: 1.25rem 0 0.5rem; color: var(--axiom-secondary); }
+#write h1 + h2, #write h2 + h3, #write h3 + h4,
+#write h4 + h5, #write h5 + h6 { margin-top: 1.125rem; }
 #write h1 code, #write h2 code, #write h3 code,
 #write h4 code, #write h5 code, #write h6 code { font-size: 0.9em; }
+
+/* Give italic text in a title's opening paragraph the matching italic face.
+   Never change paragraph spacing when inline formatting markers appear. */
+#write > h1 + p em {
+    font-family: var(--axiom-display-font);
+}
 
 #write a {
     color: var(--axiom-link);
@@ -155,21 +178,22 @@ body {
 
 #write ul, #write ol { margin: 0.65rem 0 1.15rem; padding-left: 1.65rem; }
 #write li { margin: 0.35rem 0; padding-left: 0.15rem; }
-#write li::marker { color: var(--axiom-secondary); }
+#write li::marker { color: var(--axiom-secondary); font-variant-numeric: tabular-nums; }
 #write li > p { margin: 0.35rem 0; }
 #write li > ul, #write li > ol { margin: 0.35rem 0 0.5rem; }
 #write li > :last-child { margin-bottom: 0; }
 
 #write blockquote {
-    margin: 1.4rem 0;
-    padding: 0.1rem 0 0.1rem 1.15rem;
-    border-left: 3px solid var(--axiom-border-strong);
-    color: var(--axiom-secondary);
+    margin: 1.65rem 0;
+    padding: 0.15rem 0 0.15rem 1.25rem;
+    border-left: 2px solid var(--axiom-accent);
+    color: var(--axiom-text);
     background: transparent;
 }
+#write blockquote > p { font-family: var(--axiom-quote-font); font-size: 1.0625rem; line-height: 1.8; }
 #write blockquote > :first-child { margin-top: 0; }
 #write blockquote > :last-child { margin-bottom: 0; }
-#write blockquote blockquote { margin: 0.75rem 0; }
+#write blockquote blockquote { margin: 0.75rem 0; border-left-color: var(--axiom-border-strong); }
 
 /* Typora 1.8+ GitHub-style alerts. The label and icon stay native; only the surface is themed. */
 #write .md-alert {
@@ -177,8 +201,9 @@ body {
     --axiom-alert-surface: var(--axiom-subtle);
     margin: 1.35rem 0;
     padding: 0.8rem 1rem 0.85rem;
-    border: 1px solid color-mix(in srgb, var(--axiom-alert-accent) 24%, var(--axiom-bg));
-    border-radius: 0.6rem;
+    border: 1px solid var(--axiom-border);
+    border-color: color-mix(in srgb, var(--axiom-alert-accent) 15%, var(--axiom-bg));
+    border-radius: var(--axiom-radius);
     background: var(--axiom-alert-surface);
     color: var(--axiom-text);
 }
@@ -192,19 +217,20 @@ body {
 #write .md-alert > p { margin: 0 0 0.5rem; }
 #write .md-alert .md-alert-text {
     display: block;
-    margin: 0;
+    margin: 0 0 0.25rem;
     color: var(--axiom-alert-accent);
     font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.5;
     letter-spacing: 0.01em;
 }
-#write .md-alert .md-alert-text svg { margin-right: 0.45em; }
+#write .md-alert .md-alert-text:last-child { margin-bottom: 0; }
+#write .md-alert .md-alert-text svg { fill: currentColor; margin-right: 0.45em; top: 0; vertical-align: -0.125em; }
 /* Label and body can share a paragraph; the native break only duplicates the block gap. */
 #write .md-alert .md-alert-text + br { display: none; }
 #write .md-alert > ul, #write .md-alert > ol { margin: 0.4rem 0 0.5rem; }
 #write .md-alert > pre.md-fences { margin: 0.65rem 0; }
-#write hr { height: 1px; border: 0; background: var(--axiom-border); margin: 2rem 0; }
+#write hr { height: 1px; border: 0; background: var(--axiom-border-strong); margin: 2.5rem 0; }
 
 /* 03 · Code. Keep native CodeMirror whitespace, line geometry and controls intact. */
 #write code, #write tt, #write kbd, #write samp {
@@ -212,11 +238,11 @@ body {
     font-variant-ligatures: none;
 }
 #write code, #write tt {
-    background: #f1f1f3;
+    background: #f3f2ef;
     color: var(--axiom-text);
-    padding: 0.15em 0.35em;
+    padding: 0.1em 0.3em;
     border: 1px solid rgb(0 0 0 / 3%);
-    border-radius: 0.3rem;
+    border-radius: 0.2rem;
     font-size: 0.9em;
     overflow-wrap: anywhere;
     box-decoration-break: clone;
@@ -224,8 +250,8 @@ body {
 }
 #write pre.md-fences,
 #write > pre:not(.md-fences):not(.md-meta-block) {
-    margin: 1.25rem 0 1.5rem;
-    padding: 1.15rem 1.25rem;
+    margin: 1.35rem 0 1.625rem;
+    padding: 1rem var(--axiom-code-inset);
     border: 1px solid var(--axiom-border);
     border-radius: var(--axiom-radius);
     background: var(--axiom-code-bg);
@@ -236,18 +262,28 @@ body {
     box-shadow: none;
     tab-size: 4;
 }
-#write pre.md-fences[lang]:not([lang=""]):not([lang="mermaid"]):not([lang="flow"]):not([lang="sequence"]) { padding-top: 2.65rem; }
-#write pre.md-fences[lang]:not([lang=""]):not([lang="mermaid"]):not([lang="flow"]):not([lang="sequence"])::before {
+#write pre.md-fences[lang]:not([lang=""], [lang="mermaid"], [lang="flow"], [lang="sequence"]) { padding-top: 2.65rem; }
+#write pre.md-fences[lang]:not([lang=""], [lang="mermaid"], [lang="flow"], [lang="sequence"])::before {
     content: attr(lang);
     position: absolute;
-    top: 0.65rem;
-    left: 1.25rem;
+    top: 0.8rem;
+    left: calc(var(--axiom-code-inset) + var(--axiom-line-inset, 0px));
+    right: var(--axiom-code-inset);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     color: var(--axiom-secondary);
-    font-family: var(--axiom-ui-font);
+    font-family: var(--axiom-code-font);
     font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
     line-height: 1.4;
     pointer-events: none;
 }
+/* CodeMirror gives each line 4px inside its scroll viewport. Leave the cursor
+   coordinates alone and align the language label to the first glyph. */
+#write pre.md-fences.ty-contain-cm:not(.mock-cm, .md-fences-with-lineno) { --axiom-line-inset: 4px; }
 #write pre code, #write pre tt {
     padding: 0;
     border: 0;
@@ -262,9 +298,12 @@ body {
 #write > pre:not(.md-fences):not(.md-meta-block) { overflow-x: auto; white-space: pre; }
 #write .CodeMirror { font-family: var(--axiom-code-font); font-size: 1rem; line-height: var(--axiom-code-leading); background: transparent; color: inherit; }
 #write .CodeMirror-gutters { border: 0; background: transparent; }
-#write .CodeMirror-linenumber { color: #85858d; padding-right: 0.9rem; }
+#write .CodeMirror-linenumber { color: var(--axiom-secondary); padding-right: 0.9rem; }
 #write .CodeMirror-cursor { border-left-color: var(--axiom-heading); }
 #write .CodeMirror-selected { background: var(--axiom-selection); }
+#write .md-fences.md-focus:not(.md-fences-advanced) {
+    border-color: var(--axiom-border-strong);
+}
 #write .md-fences .code-tooltip { border-radius: 0.4rem; color: var(--axiom-secondary); background: var(--axiom-bg); border-color: var(--axiom-border); }
 
 /* Muted syntax palette: contrast over saturation. */
@@ -279,7 +318,7 @@ body {
 .cm-s-inner .cm-attribute { color: var(--axiom-syntax-attribute); }
 .cm-s-inner .cm-error { color: #b42332; background: #fff0f1; }
 .cm-s-inner .cm-link { color: var(--axiom-link); }
-.cm-s-inner .cm-positive { color: var(--axiom-diff-added); }
+.cm-s-inner .cm-positive { color: var(--axiom-diff-added-text); }
 .cm-s-inner .cm-negative { color: var(--axiom-diff-removed); }
 
 #write kbd {
@@ -295,44 +334,54 @@ body {
 
 /* 04 · Tables, figures, task lists, metadata and math. */
 #write figure { margin: 1.3rem 0 1.5rem; }
-#write table {
+#write table:not(.md-grid-board) {
     width: 100%;
     margin: 1.25rem 0 1.5rem;
     border-collapse: collapse;
     border-spacing: 0;
     font-size: 0.9375rem;
     line-height: 1.7;
+    font-variant-numeric: lining-nums tabular-nums;
 }
-#write figure > table { margin: 0; }
-#write th, #write td { padding: 0.7rem 0.9rem; border: 0; border-bottom: 1px solid var(--axiom-border); vertical-align: top; }
-#write th { color: var(--axiom-heading); background: transparent; font-weight: 600; }
-#write th:first-child, #write td:first-child { padding-left: 0; }
-#write th:last-child, #write td:last-child { padding-right: 0; }
-#write tr { background: transparent; }
-#write tbody tr:last-child td { border-bottom-color: var(--axiom-border-strong); }
+#write figure > table:not(.md-grid-board) { margin: 0; }
+#write :is(th, td):where(:not(.md-grid-board *)) { padding: 0.625rem 0.875rem; border: 0; border-bottom: 1px solid var(--axiom-border); vertical-align: top; }
+#write th:where(:not(.md-grid-board *)) { color: var(--axiom-heading); background: transparent; font-weight: 600; border-bottom-color: var(--axiom-border-strong); }
+#write :is(th, td) > p:last-child { margin-bottom: 0; }
+#write :is(th, td):where(:not(.md-grid-board *)):first-child { padding-left: 0; }
+#write :is(th, td):where(:not(.md-grid-board *)):last-child { padding-right: 0; }
+#write tr:where(:not(.md-grid-board *)) { background: transparent; }
+#write tbody tr:last-child td:where(:not(.md-grid-board *)) { border-bottom-color: var(--axiom-border-strong); }
 #write td code, #write th code { font-size: 0.9em; }
+/* Keep short Chinese row labels intact. A wide table scrolls in its own figure.
+   Respect the native width editor, explicit column sizes and the insert grid. */
+@media screen {
+    #write figure > table:not(.md-grid-board):not(:has(> colgroup, :is(td, th):is([width], [style*="width"]))) tr > :is(td, th):first-child:not([colspan]) {
+        min-width: 5.25em;
+    }
+}
 
-#write img { max-width: 100%; height: auto; border-radius: 0.5rem; }
+#write img { max-width: 100%; height: auto; border-radius: 0.125rem; }
+#write p > img:only-child { display: block; margin-inline: auto; }
 #write .md-image > .md-meta { border-radius: 0.35rem; color: var(--axiom-secondary); }
 #write .md-image.md-img-error { color: #a33b45; }
 #write mark { padding: 0.08em 0.15em; border-radius: 0.15rem; color: inherit; background: #fff0bd; }
 
-#write .md-task-list-item > input,
-#write .task-list-item > input {
+#write .md-task-list-item > input[type="checkbox"],
+#write .task-list-item > input[type="checkbox"] {
     accent-color: var(--axiom-accent);
     width: 1rem;
     height: 1rem;
-    margin-top: 0.4rem;
+    margin-top: calc((var(--axiom-body-leading) - 1) * 0.5rem);
     border-radius: 0.25rem;
 }
 #write .task-list-item { list-style-type: none; }
 #write .task-list-item.task-list-done { color: var(--axiom-secondary); }
 #write .md-toc {
     margin: 1.5rem 0;
-    padding: 1.1rem 1.25rem;
-    border: 1px solid var(--axiom-border);
-    border-radius: var(--axiom-radius);
-    background: var(--axiom-subtle);
+    padding: 0.875rem 0;
+    border-block: 1px solid var(--axiom-border);
+    border-radius: 0;
+    background: transparent;
     font-size: 0.9375rem;
 }
 #write .md-toc-content { margin: 0; }
@@ -344,7 +393,8 @@ body {
 #write .md-mathjax-preview { color: var(--axiom-text); }
 /* Bound only preview SVGs: changing inline container overflow shifts math baselines. */
 #write .md-inline-math { max-width: 100%; }
-#write .md-inline-math-container > mjx-container[jax="SVG"]:not([display="true"]) > svg {
+#write .md-inline-math-container > mjx-container[jax="SVG"]:not([display="true"]) > svg,
+.typora-export #write mjx-container[jax="SVG"]:not([display="true"]) > svg {
     max-width: 100%;
     height: auto;
 }
@@ -353,8 +403,7 @@ body {
     overflow-x: auto;
     overflow-y: hidden;
 }
-#write .mathjax-block > mjx-container[jax="SVG"][display="true"],
-#write .md-mathjax-preview > mjx-container[jax="SVG"][display="true"] {
+#write :is(.mathjax-block, .md-mathjax-preview) mjx-container[jax="SVG"][display="true"] {
     min-width: min-content;
 }
 #write .md-math-container, #write .md-rawblock-container { border-radius: 0.5rem; }
@@ -382,8 +431,19 @@ body {
     line-height: 1.65;
 }
 #write sup.md-footnote { padding: 0.05em 0.3em; color: var(--axiom-link); background: var(--axiom-accent-soft); border-radius: 0.25rem; }
-#write .footnotes { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--axiom-border); opacity: 1; }
+#write .footnotes, #write .footnotes-area {
+    margin-top: 2.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--axiom-border-strong);
+    color: var(--axiom-secondary);
+    opacity: 1;
+}
+/* HTML exports also include a rule as the first child. Keep only one line. */
+#write .footnotes-area > hr:first-child { display: none; }
 #write .footnote-line { font-size: 0.875rem; color: var(--axiom-secondary); line-height: 1.7; }
+#write .footnote-line:first-of-type { margin-top: 0; }
+#write .footnote-line .md-fn-count { font-variant-numeric: tabular-nums; color: var(--axiom-text); }
+#write .reversefootnote { text-decoration: none; }
 #write .md-def-name { color: var(--axiom-link); }
 
 /* 05 · Typora chrome. Avoid broad heading/input overrides that break dialogs. */
@@ -399,6 +459,23 @@ body {
 .sidebar-tab { color: var(--axiom-secondary); font-weight: 500; }
 .sidebar-tab.active { color: var(--axiom-heading); font-weight: 600; }
 .sidebar-tab.active::after { background: var(--axiom-accent); height: 2px; }
+/* Windows uses actual .info-panel-tab-border nodes for Files, Outline and Search. */
+/* The Windows tab row lives in a fixed-height toolbar above the file list. */
+#typora-sidebar .info-panel-tab { font-size: 14px; color: var(--axiom-secondary); opacity: 1; }
+#typora-sidebar .info-panel-tab-title { line-height: 1.4; padding-bottom: 6px; }
+#typora-sidebar .sidebar-content { background: transparent; }
+#typora-sidebar .info-panel-tab:hover,
+#typora-sidebar.active-tab-files #info-panel-tab-file,
+#typora-sidebar.active-tab-outline #info-panel-tab-outline,
+#typora-sidebar.ty-show-search #info-panel-tab-search { color: var(--axiom-heading); }
+#typora-sidebar.active-tab-files #info-panel-tab-file .info-panel-tab-border,
+#typora-sidebar.active-tab-outline #info-panel-tab-outline .info-panel-tab-border,
+#typora-sidebar.ty-show-search #info-panel-tab-search .info-panel-tab-border {
+    width: 32px;
+    height: 2px;
+    margin-inline: auto;
+    background-color: var(--axiom-accent);
+}
 .file-node-content, .outline-item, .file-list-item { border-radius: 0.4rem; }
 .file-node-content, .outline-item, .file-list-item, .sidebar-tab { cursor: pointer; }
 .file-node-content input { cursor: text; }
@@ -424,6 +501,15 @@ body {
 .outline-active { color: var(--axiom-heading); font-weight: 600; }
 .outline-label { text-decoration: none; }
 #typora-sidebar .outline-content { padding: 0.5rem 0.65rem 1rem; }
+#typora-sidebar #outline-content { line-height: 1.5; }
+#typora-sidebar .outline-item { color: var(--axiom-secondary); }
+#typora-sidebar .outline-item:hover,
+#typora-sidebar .outline-active,
+#typora-sidebar .outline-active > .outline-item { color: var(--axiom-heading); }
+#typora-sidebar .outline-item:hover {
+    margin-inline: 0;
+    border-inline: 0;
+}
 #ty-sidebar-footer { border-top: 1px solid var(--axiom-border); }
 #file-library-search-input, #outline-filter-input {
     border: 1px solid var(--axiom-border);
@@ -454,8 +540,8 @@ footer { color: var(--axiom-secondary); background: var(--axiom-bg); }
 .btn-primary:hover { color: var(--axiom-on-accent); background: var(--axiom-accent-hover); border-color: var(--axiom-accent-hover); }
 #md-searchpanel { border-bottom: 1px solid var(--axiom-border); box-shadow: 0 2px 8px rgb(0 0 0 / 3%); }
 #md-notification { border-color: var(--axiom-border); background: var(--axiom-subtle); color: var(--axiom-text); }
-.md-search-hit { background: #fff0bd; }
-.md-search-hit.md-search-select { background: #ffd782; }
+.md-search-hit { background: var(--axiom-accent-soft); }
+.md-search-hit.md-search-select { background: var(--axiom-search-current); }
 
 /* Tint comes from the supplied screenshot; CSS blur does not alter native window opacity. */
 @supports (backdrop-filter: blur(16px)) {
@@ -481,19 +567,30 @@ footer { color: var(--axiom-secondary); background: var(--axiom-bg); }
     padding: 2.75rem 1.5rem 8rem 3.75rem;
 }
 #typora-source .CodeMirror-gutters { background: var(--axiom-bg); border: 0; }
+#typora-source .cm-s-typora-default .CodeMirror-cursor { border-left: 2px solid var(--axiom-heading); }
+#typora-source .cm-s-typora-default .CodeMirror-activeline-background { background: var(--axiom-code-bg); }
 #typora-source .cm-header { color: var(--axiom-heading); font-weight: 600; }
-#typora-source .cm-formatting { color: #83838b; }
+#typora-source .cm-formatting { color: var(--axiom-syntax-comment); }
+#typora-source .cm-s-typora-default :is(.cm-code, .cm-comment) { color: var(--axiom-syntax-name); }
+#typora-source .cm-s-typora-default :is(.cm-atom, .cm-number) { color: var(--axiom-syntax-number); }
+#typora-source .cm-s-typora-default .cm-string { color: var(--axiom-syntax-string); }
+#typora-source .cm-s-typora-default .cm-link { color: var(--axiom-link); }
 .on-focus-mode #write .md-focus { opacity: 1; }
 .on-focus-mode #write blockquote { border-left-color: var(--axiom-border-strong); }
 
 @media screen and (max-width: 640px) {
-    #write { padding: 1.75rem 1.1rem 5rem; }
-    #write h1 { font-size: 1.75rem; }
-    #write h2 { font-size: 1.375rem; }
-    #write th, #write td { padding: 0.6rem 0.7rem; }
-    #write pre.md-fences, #write > pre:not(.md-fences):not(.md-meta-block) { padding-left: 1rem; padding-right: 1rem; }
-    #write pre.md-fences[lang]:not([lang=""])::before { left: 1rem; }
+    #write { padding-block: 1.75rem 5rem; --axiom-code-inset: 1rem; }
+    #write h1 { font-size: 2rem; }
+    #write h2 { font-size: 1.4375rem; margin-top: 2rem; }
+    #write blockquote { padding-left: 0.875rem; }
+    #write :is(th, td):where(:not(.md-grid-board *)) { padding: 0.6rem 0.7rem; }
     #write .md-alert { padding: 0.7rem 0.85rem 0.75rem; }
+}
+
+@media screen and (min-width: 641px) and (max-width: 920px) {
+    .pin-outline #write { padding-top: 2.25rem; --axiom-code-inset: 1rem; }
+    .pin-outline #write h1 { font-size: 2rem; }
+    .pin-outline #write h2 { font-size: 1.4375rem; margin-top: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -503,10 +600,10 @@ footer { color: var(--axiom-secondary); background: var(--axiom-bg); }
 /* 07 · Export. A clean white page, without application chrome. */
 .typora-export #write { padding-top: 1.5rem; padding-bottom: 2rem; }
 .typora-export #write .task-list-item { position: relative; }
-.typora-export #write .task-list-item > input {
+.typora-export #write .task-list-item > input[type="checkbox"] {
     position: absolute;
     left: -1.35rem;
-    top: calc((var(--axiom-body-leading) * 1em - 1em) / 2);
+    top: calc((var(--axiom-body-leading) - 1) * 0.5rem);
     width: 1rem;
     height: 1rem;
     margin: 0;
@@ -514,31 +611,59 @@ footer { color: var(--axiom-secondary); background: var(--axiom-bg); }
 .typora-export #write .task-list-item > p:first-of-type { margin-top: 0; }
 
 @media print {
-    :root { --axiom-bg: #fff; --axiom-text: #1a1c1f; --axiom-code-bg: #f4f4f4; }
+    :root { --axiom-bg: #fff; --axiom-text: #1a1c1f; }
     /* Editing focus must not wash out printed text, diagrams or task controls. */
     .on-focus-mode #write { --blur-text-color: var(--axiom-text); }
     .on-focus-mode #write img, .on-focus-mode #write svg,
     .on-focus-mode #write .md-task-list-item > input { opacity: 1; }
     html { font-size: 11pt; }
     body { background: #fff; color: #1a1c1f; }
-    #write { max-width: none; margin: 0; padding: 0; transition: none; }
+    /* Let the print dialog supply margins, including for a saved HTML export. */
+    body.typora-export:not(.typora-export-margin-default) { padding-inline: 0; }
+    #write, .typora-export #write { max-width: none; margin: 0; padding: 0; transition: none; }
+    #write h1 { font-size: 2.125rem; margin-bottom: 0.875rem; }
+    #write h2 { font-size: 1.5rem; margin: 1.5rem 0 0.625rem; }
+    #write h3 { margin: 1.25rem 0 0.5rem; }
+    #write > p { margin-bottom: 0.8em; }
+    #write blockquote { margin-block: 1rem; border-left-color: var(--axiom-secondary); }
+    #write .md-math-block { margin-block: 0.875rem; padding-block: 0; }
+    #write .md-math-block mjx-container[display="true"] { margin-block: 0.5rem; }
+    #write hr { margin-block: 1.5rem; break-after: avoid-page; }
+    #write .footnotes, #write .footnotes-area { margin-top: 1.25rem; break-before: avoid-page; }
+    #write .footnote-line { break-inside: avoid; }
     /* Native typewriter padding is important; it belongs only to the screen. */
     #write.typewriter-mode { padding-top: 0 !important; }
     #write h1, #write h2, #write h3, #write h4, #write h5, #write h6 { break-after: avoid-page; }
     #write p, #write li { orphans: 3; widows: 3; }
     #write pre.md-fences, #write > pre:not(.md-fences), #write blockquote, #write figure { break-inside: auto; }
     #write .md-alert { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    #write pre.md-fences { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #write pre.md-fences {
+        margin-block: 1rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        orphans: 3;
+        widows: 3;
+    }
+    #write pre.md-fences.mock-cm { orphans: 6; widows: 5; overflow: visible; }
+    /* Exports set break-inside inline. Keep up to seven CodeMirror rows
+       together. Longer examples can use the space left on the current sheet. */
+    #write pre.md-fences:has(.CodeMirror-code > :last-child:nth-child(-n+7)) {
+        break-inside: avoid-page !important;
+    }
     #write pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
     #write .CodeMirror pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-    #write table { font-size: 0.875rem; }
+    #write .CodeMirror-code > :first-child { break-after: avoid-page; }
+    #write .CodeMirror-code > :last-child { break-before: avoid-page; }
+    #write table:not(.md-grid-board) { font-size: 0.875rem; }
     #write th, #write td { padding: 0.45rem 0.6rem; overflow-wrap: anywhere; }
+    #write figure > table:not(:has(> colgroup, :is(td, th):is([width], [style*="width"]))) tr > :is(td, th):first-child:nth-last-child(-n+5):not([colspan]) {
+        min-width: 4.875em;
+    }
     #write tr { break-inside: avoid; }
     #write thead { display: table-header-group; }
-    #write figure { overflow: visible; }
+    #write figure { margin-block: 1rem; overflow: visible; }
     #write .mathjax-block, #write .md-mathjax-preview { overflow: visible; }
-    #write .mathjax-block > mjx-container[jax="SVG"][display="true"],
-    #write .md-mathjax-preview > mjx-container[jax="SVG"][display="true"] { min-width: 0; }
+    #write :is(.mathjax-block, .md-mathjax-preview) mjx-container[jax="SVG"][display="true"] { min-width: 0; }
     #write .mathjax-block mjx-container[jax="SVG"] > svg,
     #write .md-mathjax-preview mjx-container[jax="SVG"] > svg { max-width: 100%; height: auto; }
     #write a { color: inherit; text-decoration-color: #999; }
